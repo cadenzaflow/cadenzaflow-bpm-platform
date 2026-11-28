@@ -317,13 +317,13 @@
       and E.ID_ = #{id, jdbcType=VARCHAR}
     </if>
     <if test="externalTaskId != null">
-      and E.RES.EXT_TASK_ID_ = #{externalTaskId, jdbcType=VARCHAR}
+      and E.EXT_TASK_ID_ = #{externalTaskId, jdbcType=VARCHAR}
     </if>
     <if test="topicName != null">
-      and E.RES.TOPIC_NAME_ = #{topicName, jdbcType=VARCHAR}
+      and E.TOPIC_NAME_ = #{topicName, jdbcType=VARCHAR}
     </if>
     <if test="workerId != null">
-      and E.RES.WORKER_ID_ = #{workerId, jdbcType=VARCHAR}
+      and E.WORKER_ID_ = #{workerId, jdbcType=VARCHAR}
     </if>
     <if test="executionId != null">
       and E.EXECUTION_ID_ = #{executionId, jdbcType=VARCHAR}

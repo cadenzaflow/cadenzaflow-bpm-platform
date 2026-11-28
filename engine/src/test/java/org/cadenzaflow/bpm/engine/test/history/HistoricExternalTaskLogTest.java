@@ -22,10 +22,13 @@ import static junit.framework.TestCase.assertTrue;
 import static junit.framework.TestCase.fail;
 import static org.cadenzaflow.bpm.engine.test.api.runtime.migration.models.builder.DefaultExternalTaskModelBuilder.DEFAULT_TOPIC;
 import static org.cadenzaflow.bpm.engine.test.api.runtime.migration.models.builder.DefaultExternalTaskModelBuilder.createDefaultExternalTaskModel;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertEquals;
 
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.cadenzaflow.bpm.engine.ExternalTaskService;
 import org.cadenzaflow.bpm.engine.HistoryService;
@@ -34,6 +37,7 @@ import org.cadenzaflow.bpm.engine.ProcessEngineException;
 import org.cadenzaflow.bpm.engine.RuntimeService;
 import org.cadenzaflow.bpm.engine.externaltask.ExternalTask;
 import org.cadenzaflow.bpm.engine.history.HistoricExternalTaskLog;
+import org.cadenzaflow.bpm.engine.impl.persistence.entity.ByteArrayEntity;
 import org.cadenzaflow.bpm.engine.impl.persistence.entity.ExternalTaskEntity;
 import org.cadenzaflow.bpm.engine.impl.util.ClockUtil;
 import org.cadenzaflow.bpm.engine.repository.ProcessDefinition;
@@ -368,4 +372,39 @@ public class HistoricExternalTaskLogTest {
     ClockUtil.setCurrentTime(nowPlus5Seconds);
   }
 
+  @Test
+  public void shouldDeleteErrorDetailsByExternalTaskIdTopicNameAndWorkerId() {
+    // given
+    ExternalTask task = startExternalTaskProcess();
+    reportExternalTaskFailure(task.getId());
+
+    String failedHistoricExternalTaskLogId = historyService
+      .createHistoricExternalTaskLogQuery()
+      .failureLog()
+      .singleResult()
+      .getId();
+
+    // when the criterion matches no log
+    deleteErrorDetails("externalTaskId", "anotherExternalTaskId");
+    deleteErrorDetails("topicName", "anotherTopicName");
+    deleteErrorDetails("workerId", "anotherWorkerId");
+
+    // then
+    assertEquals(ERROR_DETAILS, historyService.getHistoricExternalTaskLogErrorDetails(failedHistoricExternalTaskLogId));
+
+    // when it matches the log
+    deleteErrorDetails("externalTaskId", task.getId());
+
+    // then
+    assertNull(historyService.getHistoricExternalTaskLogErrorDetails(failedHistoricExternalTaskLogId));
+  }
+
+  protected void deleteErrorDetails(String criterion, String value) {
+    Map<String, Object> parameters = new HashMap<>();
+    parameters.put(criterion, value);
+    engineRule.getProcessEngineConfiguration().getCommandExecutorTxRequired().execute(commandContext -> {
+      commandContext.getDbEntityManager().delete(ByteArrayEntity.class, "deleteErrorDetailsByteArraysByIds", parameters);
+      return null;
+    });
+  }
 }
