@@ -431,7 +431,7 @@
     </if>
 
     <where>
-      <if test="variableNameIn != null">
+      <if test="variableNameIn != null &amp;&amp; variableNameIn.size > 0">
         <bind name="listOfIds" value="variableNameIn" />
         <bind name="fieldName" value="'RES.NAME_'" />
         <include refid="org.cadenzaflow.bpm.engine.impl.persistence.entity.Commons.applyInForPaginatedCollection" />

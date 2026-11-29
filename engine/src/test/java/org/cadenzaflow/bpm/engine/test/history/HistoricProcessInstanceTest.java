@@ -2708,6 +2708,57 @@ public class HistoricProcessInstanceTest {
   }
 
   @Test
+  @Deployment(resources = { "org/cadenzaflow/bpm/engine/test/history/oneTaskProcess.bpmn20.xml" })
+  public void shouldIgnoreProcessInstanceBusinessKeyInWithoutBusinessKeys() {
+    // given
+    String processInstanceId = runtimeService.startProcessInstanceByKey("oneTaskProcess", "a-business-key")
+        .getProcessInstanceId();
+
+    // when
+    HistoricProcessInstanceQuery query = historyService.createHistoricProcessInstanceQuery()
+        .processInstanceBusinessKeyIn();
+
+    // then
+    assertThat(query.list()).extracting("id").containsExactly(processInstanceId);
+    assertThat(query.count()).isEqualTo(1L);
+  }
+
+  @Test
+  @Deployment(resources = { "org/cadenzaflow/bpm/engine/test/history/oneTaskProcess.bpmn20.xml" })
+  public void shouldIgnoreProcessInstanceBusinessKeyInWithoutBusinessKeysInOrQuery() {
+    // given
+    String processInstanceId = runtimeService.startProcessInstanceByKey("oneTaskProcess", "a-business-key")
+        .getProcessInstanceId();
+    runtimeService.startProcessInstanceByKey("oneTaskProcess", "another-business-key");
+
+    // when
+    HistoricProcessInstanceQuery query = historyService.createHistoricProcessInstanceQuery()
+        .or()
+          .processInstanceBusinessKeyIn()
+          .processInstanceBusinessKey("a-business-key")
+        .endOr();
+
+    // then
+    assertThat(query.list()).extracting("id").containsExactly(processInstanceId);
+    assertThat(query.count()).isEqualTo(1L);
+  }
+
+  @Test
+  @Deployment(resources = { "org/cadenzaflow/bpm/engine/test/history/oneTaskProcess.bpmn20.xml" })
+  public void shouldIgnoreProcessDefinitionKeyNotInWithoutKeys() {
+    // given
+    String processInstanceId = runtimeService.startProcessInstanceByKey("oneTaskProcess").getProcessInstanceId();
+
+    // when
+    HistoricProcessInstanceQuery query = historyService.createHistoricProcessInstanceQuery()
+        .processDefinitionKeyNotIn(new ArrayList<String>());
+
+    // then
+    assertThat(query.list()).extracting("id").containsExactly(processInstanceId);
+    assertThat(query.count()).isEqualTo(1L);
+  }
+
+  @Test
   @Deployment(resources = {"org/cadenzaflow/bpm/engine/test/history/oneTaskProcess.bpmn20.xml"})
 public void shouldExcludeByProcessInstanceIdNotIn() {
     // GIVEN

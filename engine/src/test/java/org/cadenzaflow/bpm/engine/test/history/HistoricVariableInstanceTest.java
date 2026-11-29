@@ -2612,6 +2612,25 @@ public class HistoricVariableInstanceTest extends PluggableProcessEngineTest {
 
   @Deployment(resources = { "org/cadenzaflow/bpm/engine/test/api/oneTaskProcess.bpmn20.xml" })
   @Test
+  public void shouldIgnoreVariableNamesWithoutVariableName() {
+    // given
+    Map<String, Object> variables = new HashMap<>();
+    variables.put("my-variable-name-one", "my-variable-value-one");
+    variables.put("my-variable-name-two", "my-variable-value-two");
+    runtimeService.startProcessInstanceByKey("oneTaskProcess", variables);
+
+    // when
+    HistoricVariableInstanceQuery query = historyService.createHistoricVariableInstanceQuery()
+        .variableNameIn();
+
+    // then
+    assertThat(query.list()).extracting("name")
+        .containsExactlyInAnyOrder("my-variable-name-one", "my-variable-name-two");
+    assertThat(query.count()).isEqualTo(2L);
+  }
+
+  @Deployment(resources = { "org/cadenzaflow/bpm/engine/test/api/oneTaskProcess.bpmn20.xml" })
+  @Test
   public void shouldThrowExceptionWhenQueryByVariableNamesWithNullString() {
     // given
     runtimeService.startProcessInstanceByKey("oneTaskProcess");
