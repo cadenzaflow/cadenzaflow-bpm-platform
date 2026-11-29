@@ -37,6 +37,7 @@ import org.cadenzaflow.bpm.engine.impl.jobexecutor.MessageJobDeclaration;
 import org.cadenzaflow.bpm.engine.impl.jobexecutor.ProcessEventJobHandler;
 import org.cadenzaflow.bpm.engine.impl.jobexecutor.TimerCatchIntermediateEventJobHandler;
 import org.cadenzaflow.bpm.engine.impl.jobexecutor.TimerExecuteNestedActivityJobHandler;
+import org.cadenzaflow.bpm.engine.impl.jobexecutor.TimerSuspendProcessDefinitionHandler;
 import org.cadenzaflow.bpm.engine.impl.jobexecutor.TimerStartEventJobHandler;
 import org.cadenzaflow.bpm.engine.impl.jobexecutor.TimerStartEventSubprocessJobHandler;
 import org.cadenzaflow.bpm.engine.impl.persistence.deploy.cache.DeploymentCache;
@@ -1421,4 +1422,46 @@ public class HistoricJobLogTest {
     assertThat(historyService.createHistoricJobLogQuery().count()).isEqualTo(0);
   }
 
+  @Test
+  public void shouldKeepStacktraceOfOtherJobLogsOnDeleteByHandlerType() {
+    // given
+    BpmnModelInstance modelInstance = Bpmn.createExecutableProcess("process")
+      .startEvent()
+      .serviceTask()
+        .camundaAsyncBefore()
+        .camundaClass(FailingDelegate.class.getName())
+      .endEvent()
+      .done();
+
+    testRule.deploy(modelInstance);
+
+    runtimeService.startProcessInstanceByKey("process");
+
+    String jobId = managementService.createJobQuery().singleResult().getId();
+
+    try {
+      managementService.executeJob(jobId);
+      fail("exception expected");
+    } catch (Exception e) {
+      // expected
+    }
+
+    String failedHistoricJobLogId = historyService
+        .createHistoricJobLogQuery()
+        .failureLog()
+        .singleResult()
+        .getId();
+
+    // when the logs of the jobs of another handler are deleted
+    processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
+      commandContext
+          .getHistoricJobLogManager()
+          .deleteHistoricJobLogsByHandlerType(TimerSuspendProcessDefinitionHandler.TYPE);
+      return null;
+    });
+
+    // then
+    String stacktrace = historyService.getHistoricJobLogExceptionStacktrace(failedHistoricJobLogId);
+    assertThat(stacktrace).containsIgnoringCase(FailingDelegate.EXCEPTION_MESSAGE);
+  }
 }

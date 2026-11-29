@@ -136,7 +136,7 @@ public class HistoricJobLogManager extends AbstractHistoricManager {
 
   public void deleteHistoricJobLogsByHandlerType(String handlerType) {
     if (isHistoryEnabled()) {
-      deleteExceptionByteArrayByParameterMap("handlerType", handlerType);
+      deleteExceptionByteArrayByParameterMap("jobDefinitionType", handlerType);
       getDbEntityManager().delete(HistoricJobLogEventEntity.class, "deleteHistoricJobLogByHandlerType", handlerType);
     }
   }
