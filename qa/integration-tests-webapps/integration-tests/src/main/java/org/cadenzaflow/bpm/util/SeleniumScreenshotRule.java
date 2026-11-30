@@ -16,7 +16,6 @@
  */
 package org.cadenzaflow.bpm.util;
 
-import org.apache.commons.io.FileUtils;
 import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
@@ -28,6 +27,8 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.logging.Logger;
@@ -61,7 +62,12 @@ public class SeleniumScreenshotRule implements TestRule {
           base.evaluate();
         } catch (Throwable t) {
           log.info("Test failed. Attempting to create a screenshot.");
-          captureScreenShot(description);
+          try {
+            captureScreenShot(description);
+          } catch (Throwable screenshotFailure) {
+            // the report has to show why the test failed, not why the screenshot did
+            log.severe("No screenshot created: " + screenshotFailure);
+          }
           throw t;
         }
       }
@@ -75,13 +81,16 @@ public class SeleniumScreenshotRule implements TestRule {
           return;
         }
 
+        log.info("Page at the failure: " + webDriver.getCurrentUrl());
+
         File scrFile = ((TakesScreenshot) webDriver).getScreenshotAs(OutputType.FILE);
         String now = new SimpleDateFormat("yyyyMMdd-HHmmss").format(new Date());
         String scrFilename = describe.getClassName() + "-" + describe.getMethodName() + "-" + now + ".png";
         File outputFile = new File(screenshotDirectory, scrFilename);
 
         try {
-          FileUtils.copyFile(scrFile, outputFile);
+          Files.createDirectories(outputFile.toPath().getParent());
+          Files.copy(scrFile.toPath(), outputFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException ioe) {
           log.severe("No screenshot created due to an error on copying: " + ioe.getMessage());
           return;

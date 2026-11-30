@@ -148,6 +148,7 @@ jobs:
           path: |
             **/target/surefire-reports/**
             **/target/failsafe-reports/**
+            **/target/selenium-screenshots/**
           retention-days: 14
           if-no-files-found: warn
 
