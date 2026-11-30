@@ -506,7 +506,7 @@
             <if test="query.businessKey != null">
               ${queryType} SELF.BUSINESS_KEY_ = #{query.businessKey}
             </if>
-            <if test="query.businessKeyIn != null">
+            <if test="query.businessKeyIn != null &amp;&amp; query.businessKeyIn.length > 0">
               ${queryType} SELF.BUSINESS_KEY_ in
               <foreach item="item" index="index" collection="query.businessKeyIn"
                        open="(" separator="," close=")">
@@ -529,7 +529,7 @@
             <if test="query.finishedAfter != null">
               ${queryType} SELF.END_TIME_ &gt;= #{query.finishedAfter}
             </if>
-            <if test="query.processKeyNotIn != null">
+            <if test="query.processKeyNotIn != null &amp;&amp; !query.processKeyNotIn.isEmpty()">
               ${queryType} (
                 <foreach collection="query.processKeyNotIn" index="index" item="procDefKey"
                          open="(" separator=" and " close=")">

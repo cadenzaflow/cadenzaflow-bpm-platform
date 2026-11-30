@@ -975,6 +975,54 @@ public class HistoricActivityStatisticsQueryTest extends PluggableProcessEngineT
     assertEquals(0, taskStats.getCompleteScope());
   }
 
+  @Deployment(resources="org/cadenzaflow/bpm/engine/test/history/HistoricActivityStatisticsQueryTest.testSingleTask.bpmn20.xml")
+  @Test
+  public void testQueryWithoutProcessInstanceIds() {
+    // given
+    String processDefinitionId = getProcessDefinitionId();
+
+    startProcesses(2);
+
+    // when
+    HistoricActivityStatisticsQuery query = historyService
+        .createHistoricActivityStatisticsQuery(processDefinitionId)
+        .processInstanceIdIn();
+    List<HistoricActivityStatistics> statistics = query.list();
+
+    // then
+    assertEquals(1, query.count());
+    assertEquals(1, statistics.size());
+    assertEquals("task", statistics.get(0).getId());
+    assertEquals(2, statistics.get(0).getInstances());
+
+    completeProcessInstances();
+  }
+
+  @Deployment(resources="org/cadenzaflow/bpm/engine/test/history/HistoricActivityStatisticsQueryTest.testSingleTask.bpmn20.xml")
+  @Test
+  public void testQueryWithoutProcessInstanceIdsIncludingIncidents() {
+    // given
+    String processDefinitionId = getProcessDefinitionId();
+
+    startProcesses(2);
+
+    // when
+    HistoricActivityStatisticsQuery query = historyService
+        .createHistoricActivityStatisticsQuery(processDefinitionId)
+        .processInstanceIdIn()
+        .includeIncidents();
+    List<HistoricActivityStatistics> statistics = query.list();
+
+    // then
+    assertEquals(1, query.count());
+    assertEquals(1, statistics.size());
+    assertEquals("task", statistics.get(0).getId());
+    assertEquals(2, statistics.get(0).getInstances());
+    assertEquals(0, statistics.get(0).getOpenIncidents());
+
+    completeProcessInstances();
+  }
+
   @Test
   public void testCheckProcessInstanceIdsForNull() {
     // given

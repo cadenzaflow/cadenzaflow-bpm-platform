@@ -128,7 +128,7 @@
 
           <include refid="applyStatisticsFilters" />
 
-          <if test="processInstanceIds != null">
+          <if test="processInstanceIds != null &amp;&amp; processInstanceIds.length > 0">
             and ACT.PROC_INST_ID_ in
             <foreach item="processInstanceId" index="index" collection="processInstanceIds"
                 open="(" separator="," close=")">
@@ -166,7 +166,7 @@
 
             <include refid="applyStatisticsFilters" />
 
-            <if test="processInstanceIds != null">
+            <if test="processInstanceIds != null &amp;&amp; processInstanceIds.length > 0">
               and INC.PROC_INST_ID_ in
               <foreach item="processInstanceId" index="index" collection="processInstanceIds"
                   open="(" separator="," close=")">
