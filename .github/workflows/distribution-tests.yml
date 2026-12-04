@@ -160,8 +160,9 @@ jobs:
         if: always()
         run: env/stop.sh
 
+      # also of a green job: a test that passed only at its second try leaves its trace here
       - name: Upload the report and the server logs
-        if: failure()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: distribution-tests-${{ matrix.distribution }}${{ matrix.database && format('-{0}', matrix.database) || '' }}-${{ github.run_id }}
