@@ -16,9 +16,24 @@ elif [ -f shutdown.sh ]; then
 fi
 
 # The tests make one job fail on purpose (its expression names the bean
-# e2eBeanThatDoesNotExist); every other error in the log is a finding.
+# e2eBeanThatDoesNotExist), and a browser that leaves a page drops the requests
+# the page still waits for: the server then logs an error with a
+# ClientAbortException in its stack trace. Every other error in the log is a
+# finding. An error is read with the lines that belong to it, which end where
+# the next line starts with a date.
 logs=$(ls server/apache-tomcat-*/logs/* logs/* run-console.log 2>/dev/null)
-errors=$(grep -hE '(^|[^A-Za-z])(SEVERE|ERROR)([^A-Za-z]|$)' $logs 2>/dev/null | grep -v 'e2eBeanThatDoesNotExist' || true)
+errors=""
+if [ -n "$logs" ]; then
+  errors=$(awk '
+    function report() { if (!aborted) { printf "%s", found }; found = ""; aborted = 0 }
+    FNR == 1 { report() }
+    /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9][T ]/ { report() }
+    /^[0-9][0-9]-[^ -]+-[0-9][0-9][0-9][0-9] / { report() }
+    /(^|[^A-Za-z])(SEVERE|ERROR)([^A-Za-z]|$)/ { found = found $0 "\n" }
+    /ClientAbortException/ { aborted = 1 }
+    END { report() }
+  ' $logs 2>/dev/null | grep -v 'e2eBeanThatDoesNotExist' || true)
+fi
 if [ -n "$errors" ]; then
   echo "errors in the log of the distribution:"
   echo "$errors" | head -n 40
