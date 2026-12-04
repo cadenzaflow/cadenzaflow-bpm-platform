@@ -43,7 +43,8 @@ test.describe('the classic Tasklist and Cockpit at work', () => {
     await logInClassic(page, 'tasklist');
 
     await page.goto(`app/tasklist/default/#/?task=${task.id}`);
-    await expect(page.getByRole('heading', { name: 'Review request' })).toBeVisible();
+    // the heading of the open task; the list of tasks names the task too, in a heading of level 4
+    await expect(page.getByRole('heading', { name: 'Review request', level: 2 })).toBeVisible();
     await page.getByRole('button', { name: 'Claim' }).or(page.getByRole('link', { name: 'Claim' })).first().click();
     await expect.poll(async () => (await engine.tasks(instance))[0]?.assignee).toBe('demo');
     await page.getByRole('button', { name: 'Complete' }).click();
