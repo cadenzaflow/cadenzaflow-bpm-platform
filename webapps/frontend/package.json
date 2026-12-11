@@ -124,7 +124,7 @@
     "diff": "^3.5.1",
     "flatted": "^3.4.2",
     "form-data": "^4.0.4",
-    "js-yaml": "^4.1.1",
+    "js-yaml": "^4.3.3",
     "json5": "^2.2.3",
     "karma-webpack": {
       "minimatch": "^9.0.7"
