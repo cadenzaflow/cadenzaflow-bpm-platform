@@ -6,7 +6,7 @@
 #
 # The Java of the image is the base image below. It is pinned to an exact version and digest, so the
 # Java of a published image is known, and a new Java release arrives as a pull request (Dependabot).
-FROM eclipse-temurin:17.0.21.1_2-jre-resolute@sha256:40d3f718716a41b3c0297f35b9f0d36281ebf4775f4ffb45f7b893bdc458465b
+FROM eclipse-temurin:17.0.21.1_2-jre-resolute@sha256:56f93f071f9d14ff2994654fffae14db6d0d875f6cf13f50ec4ebf4e73ba6738
 
 # The version of the release in the image
 ARG CADENZAFLOW_VERSION
