@@ -16,6 +16,8 @@
  */
 package org.cadenzaflow.bpm.client.variable.impl.mapper;
 
+import java.util.Locale;
+
 import org.cadenzaflow.bpm.client.variable.impl.AbstractTypedValueMapper;
 import org.cadenzaflow.bpm.client.variable.impl.TypedValueField;
 import org.cadenzaflow.bpm.engine.variable.impl.value.NullValueImpl;
@@ -30,7 +32,7 @@ public class NullValueMapper extends AbstractTypedValueMapper<NullValueImpl> {
   }
 
   public String getName() {
-    return ValueType.NULL.getName().toLowerCase();
+    return ValueType.NULL.getName().toLowerCase(Locale.ROOT);
   }
 
   public NullValueImpl convertToTypedValue(UntypedValueImpl untypedValue) {
