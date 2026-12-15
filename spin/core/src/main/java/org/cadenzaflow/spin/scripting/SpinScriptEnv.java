@@ -25,6 +25,7 @@ import javax.script.ScriptEngine;
 
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -60,7 +61,7 @@ public class SpinScriptEnv {
    * @return the file extension as string or null if the language is not in the set of languages supported by spin
    */
   public static String getExtension(String language) {
-    language = language.toLowerCase();
+    language = language.toLowerCase(Locale.ROOT);
     if("ecmascript".equals(language)) {
       language = "javascript";
     }
@@ -75,7 +76,7 @@ public class SpinScriptEnv {
    * not in the set of languages supported by spin.
    */
   public static String get(String language) {
-    language = language.toLowerCase();
+    language = language.toLowerCase(Locale.ROOT);
     if("ecmascript".equals(language)) {
       language = "javascript";
     }
