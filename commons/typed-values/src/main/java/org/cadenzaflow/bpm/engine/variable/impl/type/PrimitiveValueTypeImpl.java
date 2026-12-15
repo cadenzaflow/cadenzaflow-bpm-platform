@@ -18,6 +18,7 @@ package org.cadenzaflow.bpm.engine.variable.impl.type;
 
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import javax.lang.model.type.NullType;
@@ -53,7 +54,7 @@ public abstract class PrimitiveValueTypeImpl extends AbstractValueTypeImpl imple
   protected Class<?> javaType;
 
   public PrimitiveValueTypeImpl(Class<?> javaType) {
-    this(javaType.getSimpleName().toLowerCase(), javaType);
+    this(javaType.getSimpleName().toLowerCase(Locale.ROOT), javaType);
   }
 
   public PrimitiveValueTypeImpl(String name, Class<?> javaType) {
