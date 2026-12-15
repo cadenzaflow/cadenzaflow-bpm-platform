@@ -77,6 +77,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -296,7 +297,7 @@ public class ProcessDefinitionResourceImpl implements ProcessDefinitionResource 
   public static String getMediaTypeForFileSuffix(String fileName) {
     String mediaType = "application/octet-stream"; // default
     if (fileName != null) {
-      fileName = fileName.toLowerCase();
+      fileName = fileName.toLowerCase(Locale.ROOT);
       if (fileName.endsWith(".png")) {
         mediaType = "image/png";
       } else if (fileName.endsWith(".svg")) {

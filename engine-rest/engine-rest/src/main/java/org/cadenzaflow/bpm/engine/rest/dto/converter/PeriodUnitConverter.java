@@ -16,6 +16,8 @@
  */
 package org.cadenzaflow.bpm.engine.rest.dto.converter;
 
+import java.util.Locale;
+
 import org.cadenzaflow.bpm.engine.query.PeriodUnit;
 import org.cadenzaflow.bpm.engine.rest.exception.InvalidRequestException;
 
@@ -33,7 +35,7 @@ public class PeriodUnitConverter extends JacksonAwareStringToTypeConverter<Perio
 
   protected <T extends Enum<T>> T mapToEnum(String value, Class<T> type) {
     try {
-      return Enum.valueOf(type, value.toUpperCase());
+      return Enum.valueOf(type, value.toUpperCase(Locale.ROOT));
     }
     catch (IllegalArgumentException e) {
       throw new InvalidRequestException(Status.BAD_REQUEST, e, String.format("Cannot convert value %s to java enum type %s",

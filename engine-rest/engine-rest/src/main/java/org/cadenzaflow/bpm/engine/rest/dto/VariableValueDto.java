@@ -17,6 +17,7 @@
 package org.cadenzaflow.bpm.engine.rest.dto;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -219,11 +220,11 @@ public class VariableValueDto {
   }
 
   public static String toRestApiTypeName(String name) {
-    return name.substring(0, 1).toUpperCase() + name.substring(1);
+    return name.substring(0, 1).toUpperCase(Locale.ROOT) + name.substring(1);
   }
 
   public static String fromRestApiTypeName(String name) {
-    return name.substring(0, 1).toLowerCase() + name.substring(1);
+    return name.substring(0, 1).toLowerCase(Locale.ROOT) + name.substring(1);
   }
 
   public static VariableValueDto fromFormPart(String type, FormPart binaryDataFormPart) {

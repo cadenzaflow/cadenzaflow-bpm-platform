@@ -16,6 +16,8 @@
  */
 package org.cadenzaflow.bpm.engine.rest.dto.converter;
 
+import java.util.Locale;
+
 import org.cadenzaflow.bpm.engine.rest.exception.InvalidRequestException;
 import org.cadenzaflow.bpm.engine.task.DelegationState;
 
@@ -26,7 +28,7 @@ public class DelegationStateConverter extends JacksonAwareStringToTypeConverter<
   @Override
   public DelegationState convertQueryParameterToType(String value) {
     try {
-      return DelegationState.valueOf(value.toUpperCase());
+      return DelegationState.valueOf(value.toUpperCase(Locale.ROOT));
 
     } catch (IllegalArgumentException e) {
       String message = "Valid values for property 'delegationState' are 'PENDING' or 'RESOLVED', but was '"+value+"'";

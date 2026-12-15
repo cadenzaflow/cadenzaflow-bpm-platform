@@ -19,6 +19,7 @@ package org.cadenzaflow.bpm.engine.rest.sub.impl;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import javax.ws.rs.core.MediaType;
@@ -128,7 +129,7 @@ public abstract class AbstractVariablesResource implements VariableResource {
       Object object = null;
 
       if(dataPart.getContentType()!=null
-          && dataPart.getContentType().toLowerCase().contains(MediaType.APPLICATION_JSON)) {
+          && dataPart.getContentType().toLowerCase(Locale.ROOT).contains(MediaType.APPLICATION_JSON)) {
 
         object = deserializeJsonObject(objectTypePart.getTextContent(), dataPart.getBinaryContent());
 
