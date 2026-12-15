@@ -16,6 +16,8 @@
  */
 package org.cadenzaflow.bpm.engine.impl.test;
 
+import java.util.Locale;
+
 import junit.framework.AssertionFailedError;
 import junit.framework.TestCase;
 import org.cadenzaflow.bpm.engine.delegate.Expression;
@@ -53,7 +55,7 @@ public class PvmTestCase extends TestCase {
    * Asserts if the provided text is part of some text, ignoring any uppercase characters
    */
   public void assertTextPresentIgnoreCase(String expected, String actual) {
-    assertTextPresent(expected.toLowerCase(), actual.toLowerCase());
+    assertTextPresent(expected.toLowerCase(Locale.ROOT), actual.toLowerCase(Locale.ROOT));
   }
 
   public Object defaultManualActivation() {

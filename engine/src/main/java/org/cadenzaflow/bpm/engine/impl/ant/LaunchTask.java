@@ -19,6 +19,7 @@ package org.cadenzaflow.bpm.engine.impl.ant;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.StringTokenizer;
 
 import org.apache.tools.ant.BuildException;
@@ -64,7 +65,7 @@ public class LaunchTask extends Task {
   }
 
   public String getExecutable() {
-    String os = System.getProperty("os.name").toLowerCase();
+    String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
     String dirPath = dir.getAbsolutePath();
     String base = dirPath+FILESEPARATOR+script;
     if (exists(base)) {

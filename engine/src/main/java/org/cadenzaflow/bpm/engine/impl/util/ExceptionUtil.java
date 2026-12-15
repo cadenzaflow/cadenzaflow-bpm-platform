@@ -26,6 +26,7 @@ import static org.cadenzaflow.bpm.engine.impl.util.ExceptionUtil.DEADLOCK_CODES.
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.sql.SQLException;
+import java.util.Locale;
 import java.util.function.Supplier;
 import org.apache.ibatis.exceptions.PersistenceException;
 import org.apache.ibatis.executor.BatchExecutorException;
@@ -144,7 +145,7 @@ public class ExceptionUtil {
   public static boolean checkValueTooLongException(SQLException sqlException) {
     String message = sqlException.getMessage();
     if (message != null) {
-      message = message.toLowerCase();
+      message = message.toLowerCase(Locale.ROOT);
     } else {
       return false;
     }
@@ -175,7 +176,7 @@ public class ExceptionUtil {
 
     String message = sqlException.getMessage();
     if (message != null) {
-      message = message.toLowerCase();
+      message = message.toLowerCase(Locale.ROOT);
     } else {
       return false;
     }
@@ -200,7 +201,7 @@ public class ExceptionUtil {
   public static boolean checkForeignKeyConstraintViolation(SQLException sqlException) {
     String message = sqlException.getMessage();
     if (message != null) {
-      message = message.toLowerCase();
+      message = message.toLowerCase(Locale.ROOT);
     } else {
       return false;
     }
@@ -235,7 +236,7 @@ public class ExceptionUtil {
 
     String message = sqlException.getMessage();
     if (message != null) {
-      message = message.toLowerCase();
+      message = message.toLowerCase(Locale.ROOT);
     } else {
       return false;
     }
@@ -288,7 +289,7 @@ public class ExceptionUtil {
   public static boolean checkDeadlockException(SQLException sqlException) {
     String sqlState = sqlException.getSQLState();
     if (sqlState != null) {
-      sqlState = sqlState.toUpperCase();
+      sqlState = sqlState.toUpperCase(Locale.ROOT);
     } else {
       return false;
     }

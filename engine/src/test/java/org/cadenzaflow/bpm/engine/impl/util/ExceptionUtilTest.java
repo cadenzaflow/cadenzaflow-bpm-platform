@@ -21,6 +21,7 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
 import java.sql.SQLException;
+import java.util.Locale;
 import org.apache.ibatis.exceptions.PersistenceException;
 import org.cadenzaflow.bpm.engine.ProcessEngineException;
 import org.junit.Test;
@@ -62,6 +63,37 @@ public class ExceptionUtilTest {
     doReturn("act_uniq_variable").when(integrityViolation).getMessage();
     doReturn("23505").when(integrityViolation).getSQLState();
     assertThat(ExceptionUtil.checkVariableIntegrityViolation(new PersistenceException(integrityViolation))).isTrue();
+  }
+
+  @Test
+  public void checkConstraintViolationExceptionIndependentOfDefaultLocale() {
+    SQLException constraintViolation = mock(SQLException.class);
+    doReturn("INTEGRITY CONSTRAINT VIOLATION").when(constraintViolation).getMessage();
+    ProcessEngineException exception = new ProcessEngineException(new PersistenceException(constraintViolation));
+
+    Locale previous = Locale.getDefault();
+    Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+    try {
+      assertThat(ExceptionUtil.checkConstraintViolationException(exception)).isTrue();
+    } finally {
+      Locale.setDefault(previous);
+    }
+  }
+
+  @Test
+  public void checkVariableIntegrityViolationIndependentOfDefaultLocale() {
+    SQLException integrityViolation = mock(SQLException.class);
+    doReturn("DUPLICATE KEY VALUE VIOLATES UNIQUE CONSTRAINT \"ACT_UNIQ_VARIABLE\"").when(integrityViolation).getMessage();
+    doReturn("23505").when(integrityViolation).getSQLState();
+    PersistenceException exception = new PersistenceException(integrityViolation);
+
+    Locale previous = Locale.getDefault();
+    Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+    try {
+      assertThat(ExceptionUtil.checkVariableIntegrityViolation(exception)).isTrue();
+    } finally {
+      Locale.setDefault(previous);
+    }
   }
 
   @Test

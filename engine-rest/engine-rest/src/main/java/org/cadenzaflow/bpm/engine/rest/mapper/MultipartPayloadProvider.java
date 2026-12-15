@@ -34,6 +34,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
+import java.util.Locale;
 
 /**
 * <p>Provides a {@link MessageBodyReader} for {@link MultipartFormData}. This allows writing resources which
@@ -58,8 +59,8 @@ public class MultipartPayloadProvider implements MessageBodyReader<MultipartForm
   public static final String SUB_TYPE_NAME = "form-data";
 
   public boolean isReadable(Class<?> type, Type genericType, Annotation[] annotations, MediaType mediaType) {
-    return TYPE_NAME.equals(mediaType.getType().toLowerCase())
-        && SUB_TYPE_NAME.equals(mediaType.getSubtype().toLowerCase());
+    return TYPE_NAME.equals(mediaType.getType().toLowerCase(Locale.ROOT))
+        && SUB_TYPE_NAME.equals(mediaType.getSubtype().toLowerCase(Locale.ROOT));
   }
 
   public MultipartFormData readFrom(Class<MultipartFormData> type, Type genericType, Annotation[] annotations, MediaType mediaType,

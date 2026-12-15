@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -268,7 +269,7 @@ public class TableDataManager extends AbstractManager {
             .getMetaData();
 
         if (DatabaseUtil.checkDatabaseType(DbSqlSessionFactory.POSTGRES)) {
-          tableName = tableName.toLowerCase();
+          tableName = tableName.toLowerCase(Locale.ROOT);
         }
 
         String databaseSchema = getDbSqlSession().getDbSqlSessionFactory().getDatabaseSchema();
@@ -276,8 +277,8 @@ public class TableDataManager extends AbstractManager {
 
         resultSet = metaData.getColumns(null, databaseSchema, tableName, null);
         while(resultSet.next()) {
-          String name = resultSet.getString("COLUMN_NAME").toUpperCase();
-          String type = resultSet.getString("TYPE_NAME").toUpperCase();
+          String name = resultSet.getString("COLUMN_NAME").toUpperCase(Locale.ROOT);
+          String type = resultSet.getString("TYPE_NAME").toUpperCase(Locale.ROOT);
           result.addColumnMetaData(name, type);
         }
 

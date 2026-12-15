@@ -19,6 +19,7 @@ package org.cadenzaflow.bpm.engine.impl.scripting.env;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import javax.script.Bindings;
@@ -130,9 +131,9 @@ public class ScriptingEnvironment {
   }
 
   protected List<ExecutableScript> getEnvScripts(ExecutableScript script, ScriptEngine scriptEngine) {
-    List<ExecutableScript> envScripts = getEnvScripts(script.getLanguage().toLowerCase());
+    List<ExecutableScript> envScripts = getEnvScripts(script.getLanguage().toLowerCase(Locale.ROOT));
     if (envScripts.isEmpty()) {
-      envScripts = getEnvScripts(scriptEngine.getFactory().getLanguageName().toLowerCase());
+      envScripts = getEnvScripts(scriptEngine.getFactory().getLanguageName().toLowerCase(Locale.ROOT));
     }
     return envScripts;
   }

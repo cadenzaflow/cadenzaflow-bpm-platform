@@ -43,6 +43,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -286,7 +287,7 @@ public class AuthorizationManager extends AbstractManager {
     if(isRevokeAuthCheckEnabled == null) {
       String configuredMode = Context.getProcessEngineConfiguration().getAuthorizationCheckRevokes();
       if(configuredMode != null) {
-        configuredMode = configuredMode.toLowerCase();
+        configuredMode = configuredMode.toLowerCase(Locale.ROOT);
       }
       if(ProcessEngineConfiguration.AUTHORIZATION_CHECK_REVOKE_ALWAYS.equals(configuredMode)) {
         isRevokeAuthCheckEnabled = true;

@@ -18,6 +18,7 @@ package org.cadenzaflow.bpm.engine.impl.form.engine;
 
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -460,7 +461,7 @@ public class HtmlFormEngine implements FormEngine {
       typeName = StringFormType.TYPE_NAME;
     }
 
-    typeName = typeName.substring(0, 1).toUpperCase() + typeName.substring(1);
+    typeName = typeName.substring(0, 1).toUpperCase(Locale.ROOT) + typeName.substring(1);
 
     String formFieldId = formField.getId();
 

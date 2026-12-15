@@ -26,6 +26,7 @@ import org.cadenzaflow.bpm.engine.impl.form.type.EnumFormType;
 import org.cadenzaflow.bpm.engine.impl.form.type.StringFormType;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -432,7 +433,7 @@ public abstract class AbstractRenderFormDelegate {
       typeName = StringFormType.TYPE_NAME;
     }
 
-    typeName = typeName.substring(0, 1).toUpperCase() + typeName.substring(1);
+    typeName = typeName.substring(0, 1).toUpperCase(Locale.ROOT) + typeName.substring(1);
 
     String formFieldId = formField.getId();
 

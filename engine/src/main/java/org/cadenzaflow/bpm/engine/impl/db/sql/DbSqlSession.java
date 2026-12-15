@@ -33,6 +33,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.apache.ibatis.exceptions.PersistenceException;
 import org.apache.ibatis.executor.BatchResult;
@@ -588,7 +589,7 @@ public abstract class DbSqlSession extends AbstractPersistenceSession {
       }
 
       if (DatabaseUtil.checkDatabaseType(DbSqlSessionFactory.POSTGRES)) {
-        tableName = tableName.toLowerCase();
+        tableName = tableName.toLowerCase(Locale.ROOT);
       }
 
       try {
@@ -624,8 +625,8 @@ public abstract class DbSqlSession extends AbstractPersistenceSession {
 
           // for postgres, we have to use lower case
           if (DatabaseUtil.checkDatabaseType(DbSqlSessionFactory.POSTGRES)) {
-            schema = schema == null ? schema : schema.toLowerCase();
-            tableNameFilter = tableNameFilter.toLowerCase();
+            schema = schema == null ? schema : schema.toLowerCase(Locale.ROOT);
+            tableNameFilter = tableNameFilter.toLowerCase(Locale.ROOT);
           }
 
           DatabaseMetaData databaseMetaData = connection.getMetaData();
@@ -635,7 +636,7 @@ public abstract class DbSqlSession extends AbstractPersistenceSession {
             if (!databaseTablePrefix.isEmpty()) {
               tableName = databaseTablePrefix + tableName;
             }
-            tableName = tableName.toUpperCase();
+            tableName = tableName.toUpperCase(Locale.ROOT);
             tableNames.add(tableName);
           }
           LOG.fetchDatabaseTables("jdbc metadata", tableNames);
@@ -670,7 +671,7 @@ public abstract class DbSqlSession extends AbstractPersistenceSession {
       tablesRs = prepStat.executeQuery();
       while (tablesRs.next()) {
         String tableName = tablesRs.getString("TABLE_NAME");
-        tableName = tableName.toUpperCase();
+        tableName = tableName.toUpperCase(Locale.ROOT);
         tableNames.add(tableName);
       }
       LOG.fetchDatabaseTables("oracle all_tables", tableNames);
