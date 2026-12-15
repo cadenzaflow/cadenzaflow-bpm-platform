@@ -28,6 +28,7 @@ import org.springframework.util.Assert;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
@@ -68,7 +69,7 @@ public class ActivitiStateHandlerRegistry extends ReceiveTaskActivityBehavior im
 
 	protected String registrationKey(String stateName, String processName) {
 		return (org.cadenzaflow.commons.utils.StringUtil.defaultString(processName) +
-				":" + org.cadenzaflow.commons.utils.StringUtil.defaultString(stateName)).toLowerCase();
+				":" + org.cadenzaflow.commons.utils.StringUtil.defaultString(stateName)).toLowerCase(Locale.ROOT);
 	}
 
 	/**

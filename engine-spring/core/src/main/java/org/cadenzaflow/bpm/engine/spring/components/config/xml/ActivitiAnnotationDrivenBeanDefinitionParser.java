@@ -15,6 +15,8 @@
  */
 package org.cadenzaflow.bpm.engine.spring.components.config.xml;
 
+import java.util.Locale;
+
 
 import org.cadenzaflow.bpm.engine.spring.components.ActivitiContextUtils;
 import org.cadenzaflow.bpm.engine.spring.components.aop.ProcessStartAnnotationBeanPostProcessor;
@@ -92,7 +94,7 @@ public class ActivitiAnnotationDrivenBeanDefinitionParser implements BeanDefinit
 	}
 
 	private String baseBeanName(Class cl) {
-		return cl.getName().toLowerCase();
+		return cl.getName().toLowerCase(Locale.ROOT);
 	}
 }
 
