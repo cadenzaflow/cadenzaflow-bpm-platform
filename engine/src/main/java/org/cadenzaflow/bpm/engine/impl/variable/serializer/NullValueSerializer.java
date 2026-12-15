@@ -16,6 +16,8 @@
  */
 package org.cadenzaflow.bpm.engine.impl.variable.serializer;
 
+import java.util.Locale;
+
 import org.cadenzaflow.bpm.engine.variable.impl.value.NullValueImpl;
 import org.cadenzaflow.bpm.engine.variable.impl.value.UntypedValueImpl;
 import org.cadenzaflow.bpm.engine.variable.type.ValueType;
@@ -34,7 +36,7 @@ public class NullValueSerializer extends AbstractTypedValueSerializer<NullValueI
   }
 
   public String getName() {
-    return ValueType.NULL.getName().toLowerCase();
+    return ValueType.NULL.getName().toLowerCase(Locale.ROOT);
   }
 
   public NullValueImpl convertToTypedValue(UntypedValueImpl untypedValue) {

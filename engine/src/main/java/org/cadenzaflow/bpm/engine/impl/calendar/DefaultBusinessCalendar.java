@@ -20,6 +20,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import org.cadenzaflow.bpm.engine.ProcessEngineException;
@@ -82,7 +83,7 @@ public class DefaultBusinessCalendar implements BusinessCalendar {
     String unitText = singleUnitQuantity
       .substring(spaceIndex+1)
       .trim()
-      .toLowerCase();
+      .toLowerCase(Locale.ROOT);
 
     int unit = units.get(unitText);
 

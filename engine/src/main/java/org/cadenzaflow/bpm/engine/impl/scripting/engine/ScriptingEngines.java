@@ -16,6 +16,8 @@
  */
 package org.cadenzaflow.bpm.engine.impl.scripting.engine;
 
+import java.util.Locale;
+
 import static org.cadenzaflow.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
 import javax.script.Bindings;
@@ -100,7 +102,7 @@ public class ScriptingEngines implements DmnScriptEngineResolver {
   public ScriptEngine getScriptEngineForLanguage(String language) {
 
     if (language != null) {
-      language = language.toLowerCase();
+      language = language.toLowerCase(Locale.ROOT);
     }
 
     ProcessApplicationReference pa = Context.getCurrentProcessApplication();

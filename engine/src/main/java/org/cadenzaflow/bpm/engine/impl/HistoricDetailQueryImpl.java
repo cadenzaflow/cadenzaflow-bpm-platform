@@ -20,6 +20,7 @@ import static org.cadenzaflow.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import org.cadenzaflow.bpm.engine.history.HistoricDetail;
 import org.cadenzaflow.bpm.engine.history.HistoricDetailQuery;
 import org.cadenzaflow.bpm.engine.impl.cmd.CommandLogger;
@@ -95,7 +96,7 @@ public class HistoricDetailQueryImpl extends AbstractQuery<HistoricDetailQuery, 
 
   private String[] lowerCase(String... variableTypes) {
     for (int i = 0; i < variableTypes.length; i++) {
-      variableTypes[i] = variableTypes[i].toLowerCase();
+      variableTypes[i] = variableTypes[i].toLowerCase(Locale.ROOT);
     }
     return variableTypes;
   }

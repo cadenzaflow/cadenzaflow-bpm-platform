@@ -33,6 +33,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.cadenzaflow.bpm.engine.ActivityTypes;
 import org.cadenzaflow.bpm.engine.BpmnParseException;
@@ -2597,8 +2598,8 @@ public class BpmnParse extends Parse {
 
       shellCommandDefined |= fieldName.equals("command");
 
-      if ((fieldName.equals("wait") || fieldName.equals("redirectError") || fieldName.equals("cleanEnv")) && !fieldValue.toLowerCase().equals(TRUE)
-          && !fieldValue.toLowerCase().equals("false")) {
+      if ((fieldName.equals("wait") || fieldName.equals("redirectError") || fieldName.equals("cleanEnv")) && !fieldValue.toLowerCase(Locale.ROOT).equals(TRUE)
+          && !fieldValue.toLowerCase(Locale.ROOT).equals("false")) {
         addError("undefined value for shell " + fieldName + " parameter :" + fieldValue.toString(), serviceTaskElement);
       }
 
@@ -4825,7 +4826,7 @@ public class BpmnParse extends Parse {
   protected boolean checkActivityInputOutputSupported(Element activityElement, ActivityImpl activity, IoMapping inputOutput) {
     String tagName = activityElement.getTagName();
 
-    if (!(tagName.toLowerCase().contains("task")
+    if (!(tagName.toLowerCase(Locale.ROOT).contains("task")
         || tagName.contains("Event")
         || tagName.equals("transaction")
         || tagName.equals("subProcess")
