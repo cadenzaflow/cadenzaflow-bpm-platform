@@ -19,6 +19,7 @@ package org.cadenzaflow.bpm.client.task;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 import org.cadenzaflow.bpm.client.impl.ExternalTaskClientLogger;
 
@@ -138,7 +139,7 @@ public class OrderingConfig {
     ASC, DESC;
 
     public String asString() {
-      return super.name().toLowerCase();
+      return super.name().toLowerCase(Locale.ROOT);
     }
   }
 

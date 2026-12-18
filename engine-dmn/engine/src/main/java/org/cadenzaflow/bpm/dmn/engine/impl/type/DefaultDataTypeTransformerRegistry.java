@@ -17,6 +17,7 @@
 package org.cadenzaflow.bpm.dmn.engine.impl.type;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import org.cadenzaflow.bpm.dmn.engine.impl.DmnEngineLogger;
@@ -53,8 +54,8 @@ public class DefaultDataTypeTransformerRegistry implements DmnDataTypeTransforme
   }
 
   public DmnDataTypeTransformer getTransformer(String typeName) {
-    if(typeName != null && transformers.containsKey(typeName.toLowerCase())) {
-      return transformers.get(typeName.toLowerCase());
+    if(typeName != null && transformers.containsKey(typeName.toLowerCase(Locale.ROOT))) {
+      return transformers.get(typeName.toLowerCase(Locale.ROOT));
     } else {
       LOG.unsupportedTypeDefinitionForClause(typeName);
     }

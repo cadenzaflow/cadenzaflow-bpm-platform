@@ -16,6 +16,8 @@
  */
 package org.cadenzaflow.commons.logging;
 
+import java.util.Locale;
+
 public enum Level {
 
   ERROR("ERROR"),
@@ -40,7 +42,7 @@ public enum Level {
   public static Level parse(String value, Level defaultLevel) {
     if (value == null) return defaultLevel;
     try {
-      return valueOf(value.trim().toUpperCase());
+      return valueOf(value.trim().toUpperCase(Locale.ROOT));
     } catch (IllegalArgumentException e) {
       return defaultLevel;
     }

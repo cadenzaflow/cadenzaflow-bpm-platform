@@ -15,6 +15,8 @@
  */
 package org.cadenzaflow.bpm.engine.spring.components;
 
+import java.util.Locale;
+
 import org.cadenzaflow.bpm.engine.spring.components.config.xml.StateHandlerAnnotationBeanFactoryPostProcessor;
 
 /**
@@ -25,7 +27,7 @@ import org.cadenzaflow.bpm.engine.spring.components.config.xml.StateHandlerAnnot
   */
 public class ActivitiContextUtils {
 
-	public static final String ANNOTATION_STATE_HANDLER_BEAN_FACTORY_POST_PROCESSOR_BEAN_NAME= StateHandlerAnnotationBeanFactoryPostProcessor.class.getName().toLowerCase();
+	public static final String ANNOTATION_STATE_HANDLER_BEAN_FACTORY_POST_PROCESSOR_BEAN_NAME= StateHandlerAnnotationBeanFactoryPostProcessor.class.getName().toLowerCase(Locale.ROOT);
 	/**
 	 * the name of the default registry used to store all state handling components
 	 */

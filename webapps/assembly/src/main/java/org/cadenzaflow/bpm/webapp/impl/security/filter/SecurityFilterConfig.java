@@ -18,6 +18,7 @@ package org.cadenzaflow.bpm.webapp.impl.security.filter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * <p>POJO representing the configuration of the security filter</p>
@@ -89,7 +90,7 @@ public class SecurityFilterConfig {
       this.authorizer = authorizer;
     }
     public String[] getParsedMethods() {
-      if(methods == null || methods.isEmpty() || methods.equals("*") || methods.toUpperCase().equals("ALL")) {
+      if(methods == null || methods.isEmpty() || methods.equals("*") || methods.toUpperCase(Locale.ROOT).equals("ALL")) {
         return new String[0];
       } else {
         return methods.split(",");
