@@ -145,7 +145,7 @@
     <url>https://github.com/cadenzaflow/cadenzaflow-bpm-platform</url>
     <connection>scm:git:git@github.com:cadenzaflow/cadenzaflow-bpm-platform.git</connection>
     <developerConnection>scm:git:git@github.com:cadenzaflow/cadenzaflow-bpm-platform.git</developerConnection>
-    <tag>1.1.0</tag>
+    <tag>HEAD</tag>
   </scm>
 
 </project>
