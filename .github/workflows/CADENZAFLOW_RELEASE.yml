@@ -31,10 +31,6 @@ name: CADENZAFLOW_RELEASE
 #                                         trigger the download publish. If absent,
 #                                         step 4 is skipped and the run prints the
 #                                         inputs to launch PUBLISH.yml manually.
-#
-# NOTE: this workflow has not been executed yet. On the first real run, validate
-# the Maven invocation (versions:set scope, the default profile, the qa
-# exclusions) and the distro output names against an actual build.
 
 on:
   push:
@@ -206,6 +202,27 @@ jobs:
           ./mvnw -q versions:set \
             -DnewVersion="${{ steps.v.outputs.VERSION }}" \
             -DprocessAllModules -DgenerateBackupPoms=false
+
+      - name: Point the SCM tag of the POMs at this build
+        env:
+          TAG: ${{ steps.v.outputs.TAG }}
+        run: |
+          # The sources keep <scm><tag>HEAD</tag>. A released POM names what it was
+          # built from: the release tag when that tag is this commit, otherwise
+          # (a candidate built from a commit without a tag) the commit itself.
+          HEAD_SHA="$(git rev-parse HEAD)"
+          if [ "$(git rev-parse -q --verify "refs/tags/${TAG}^{commit}" || true)" = "$HEAD_SHA" ]; then
+            SCM_TAG="$TAG"
+          else
+            SCM_TAG="$HEAD_SHA"
+          fi
+          FILES="$(git ls-files '*pom.xml' | xargs grep -l '<scm>' || true)"
+          [ -n "$FILES" ] || { echo "::error::no POM declares <scm>"; exit 1; }
+          # Only inside <scm>...</scm>: other plugins may use a <tag> element.
+          echo "$FILES" | xargs sed -i -E "/<scm>/,/<\/scm>/ s#<tag>[^<]*</tag>#<tag>${SCM_TAG}</tag>#"
+          CHANGED="$(echo "$FILES" | xargs grep -l "<tag>${SCM_TAG}</tag>" | wc -l || true)"
+          echo "SCM tag ${SCM_TAG} set in ${CHANGED} POM(s)"
+          [ "$CHANGED" -gt 0 ] || { echo "::error::no SCM tag was set"; exit 1; }
 
       - name: Security gate - no release with known HIGH/CRITICAL findings
         uses: ./.github/actions/trivy-scan

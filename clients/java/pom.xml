@@ -50,7 +50,7 @@
     <url>http://github.com/cadenzaflow/cadenzaflow-external-task-client-java</url>
     <connection>scm:git:git@github.com:cadenzaflow/cadenzaflow-external-task-client-java.git</connection>
     <developerConnection>scm:git:git@github.com:cadenzaflow/cadenzaflow-external-task-client-java.git</developerConnection>
-    <tag>1.1.0</tag>
+    <tag>HEAD</tag>
   </scm>
 
 </project>

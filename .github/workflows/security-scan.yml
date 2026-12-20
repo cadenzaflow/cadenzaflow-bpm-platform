@@ -8,6 +8,8 @@ on:
   schedule:
     # Push-only triggers left the repo unscanned between releases, so CVEs
     # published in quiet periods never surfaced. Weekly rescan closes that gap.
+    # The weekly run scans master and every release line still maintained
+    # (see the matrix below).
     - cron: '0 5 * * 1'
   workflow_dispatch:
 
@@ -19,14 +21,36 @@ env:
 jobs:
   security-scan:
     runs-on: cadenzaflow-runner
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        # Push and manual runs scan the branch they ran on. The weekly run scans
+        # master and the release branches of the lines we still maintain, so a CVE
+        # published after a release reaches that line too, even when nobody pushes
+        # to its branch. Keep this list current: replace a line's branch when it
+        # gets a patch release, remove it when its support ends.
+        ref: ${{ fromJSON(github.event_name == 'schedule' && '["master", "cadenzaflow-1.3.1"]' || format('["{0}"]', github.ref_name)) }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ matrix.ref }}
           fetch-depth: 0
 
-      - name: Resolve APP_VERSION from root pom.xml
+      - name: Resolve APP_VERSION from the branch or the root pom.xml
         id: ver
+        env:
+          REF: ${{ matrix.ref }}
         run: |
+          # A release branch (cadenzaflow-1.3.1) names its version. Everywhere
+          # else the version comes from pom.xml, which keeps the development
+          # version between releases.
+          if [[ "$REF" =~ ^cadenzaflow-([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            VERSION="${BASH_REMATCH[1]}"
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+            echo "Detected APP_VERSION from branch $REF: $VERSION"
+            exit 0
+          fi
           VERSION=$(python3 - <<'PY'
           import xml.etree.ElementTree as ET
           ns = {'m': 'http://maven.apache.org/POM/4.0.0'}
@@ -63,7 +87,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/../.cache/trivy
-          key: trivy-db-${{ github.run_id }}
+          key: trivy-db-${{ github.run_id }}-${{ strategy.job-index }}
           restore-keys: |
             trivy-db-
 
